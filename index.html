@@ -1,0 +1,2130 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="HealthPlus - Your guide to health, fitness, and wellness.">
+
+    <title>HealthPlus | Your Health, Our Priority</title>
+
+    <style>
+
+        /* GENERAL STYLE */
+
+        * {
+
+            margin: 0;
+
+            padding: 0;
+
+            box-sizing: border-box;
+
+        }
+
+        html {
+
+            scroll-behavior: smooth;
+
+            scroll-padding-top: 90px;
+
+        }
+
+        body {
+
+            font-family: Arial, sans-serif;
+
+            background: #ffffff;
+
+            color: #174c38;
+
+            line-height: 1.6;
+
+        }
+
+        button, input {
+
+            font: inherit;
+
+        }
+
+        button {
+
+            cursor: pointer;
+
+        }
+
+        a {
+
+            text-decoration: none;
+
+            color: inherit;
+
+        }
+
+        /* LOGIN PAGE */
+
+        #loginPage {
+
+            min-height: 100vh;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            padding: 20px;
+
+            background: linear-gradient(
+
+                135deg,
+
+                #e4f5eb,
+
+                #bcebd0
+
+            );
+
+        }
+
+        .login-container {
+
+            background: white;
+
+            width: 100%;
+
+            max-width: 450px;
+
+            padding: 40px 30px;
+
+            border-radius: 25px;
+
+            text-align: center;
+
+            box-shadow: 0 10px 35px rgba(0,0,0,0.12);
+
+        }
+
+        .login-logo {
+
+            font-size: 35px;
+
+            font-weight: bold;
+
+            color: #116b49;
+
+            margin-bottom: 20px;
+
+        }
+
+        .login-logo span {
+
+            color: red;
+
+        }
+
+        .login-container h1 {
+
+            color: #116b49;
+
+            font-size: 32px;
+
+            margin-bottom: 8px;
+
+        }
+
+        .login-subtitle {
+
+            color: #666;
+
+            margin-bottom: 30px;
+
+        }
+
+        .input-group {
+
+            text-align: left;
+
+            margin-bottom: 20px;
+
+        }
+
+        .input-group label {
+
+            display: block;
+
+            color: #116b49;
+
+            font-weight: bold;
+
+            margin-bottom: 8px;
+
+        }
+
+        .input-group input {
+
+            width: 100%;
+
+            padding: 14px;
+
+            border: 1px solid #cbded2;
+
+            border-radius: 12px;
+
+            outline: none;
+
+            background: #f8fcf9;
+
+            font-size: 16px;
+
+        }
+
+        .input-group input:focus {
+
+            border-color: #16865b;
+
+        }
+
+        .password-options {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            gap: 8px;
+
+            flex-wrap: wrap;
+
+            font-size: 13px;
+
+            margin-bottom: 25px;
+
+            color: #555;
+
+        }
+
+        .password-options label {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 5px;
+
+        }
+
+        .password-options a {
+
+            color: #16865b;
+
+        }
+
+        .login-btn {
+
+            width: 100%;
+
+            padding: 15px;
+
+            background: #16865b;
+
+            color: white;
+
+            border: none;
+
+            border-radius: 30px;
+
+            font-size: 18px;
+
+            font-weight: bold;
+
+            transition: 0.3s;
+
+        }
+
+        .login-btn:hover {
+
+            background: #0d6241;
+
+        }
+
+        .signup {
+
+            margin-top: 22px;
+
+            color: #555;
+
+        }
+
+        .signup a {
+
+            color: #16865b;
+
+            font-weight: bold;
+
+        }
+
+        /* MAIN WEBSITE */
+
+        #siteContent {
+
+            display: none;
+
+        }
+
+        /* HEADER */
+
+        header {
+
+            background: #116b49;
+
+            color: white;
+
+            padding: 20px 5%;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            position: sticky;
+
+            top: 0;
+
+            z-index: 1000;
+
+        }
+
+        .logo {
+
+            font-size: 30px;
+
+            font-weight: bold;
+
+        }
+
+        .logo span {
+
+            color: red;
+
+        }
+
+        nav {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 20px;
+
+        }
+
+        nav a {
+
+            color: white;
+
+            font-weight: bold;
+
+        }
+
+        nav a:hover {
+
+            color: #b8f5cf;
+
+        }
+
+        .menu-toggle {
+
+            display: none;
+
+            background: none;
+
+            border: none;
+
+            color: white;
+
+            font-size: 28px;
+
+        }
+
+        .logout-btn {
+
+            background: white;
+
+            color: #116b49;
+
+            border: none;
+
+            padding: 9px 18px;
+
+            border-radius: 25px;
+
+            font-weight: bold;
+
+        }
+
+        /* GENERAL SECTIONS */
+
+        section {
+
+            padding: 70px 8%;
+
+}
+
+        .section-title {
+
+            text-align: center;
+
+            font-size: 32px;
+
+            color: #116b49;
+
+            margin-bottom: 15px;
+
+        }
+
+        .section-description {
+
+            text-align: center;
+
+            max-width: 650px;
+
+            margin: 0 auto 40px;
+
+            color: #555;
+
+        }
+
+        /* HOME */
+
+        .hero {
+
+            min-height: 480px;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            text-align: center;
+
+            padding: 50px 8%;
+
+            background: linear-gradient(
+
+                135deg,
+
+                #e2f5e9,
+
+                #bcebd0
+
+            );
+
+        }
+
+        .hero-content {
+
+            max-width: 750px;
+
+        }
+
+        .hero-emoji {
+
+            font-size: 80px;
+
+            margin-bottom: 15px;
+
+        }
+
+        .hero h1 {
+
+            font-size: 45px;
+
+            color: #116b49;
+
+            margin-bottom: 15px;
+
+        }
+
+        .hero p {
+
+            font-size: 18px;
+
+            color: #444;
+
+            margin-bottom: 25px;
+
+        }
+
+        .main-btn {
+
+            display: inline-block;
+
+            background: #16865b;
+
+            color: white;
+
+            padding: 14px 30px;
+
+            border-radius: 30px;
+
+            font-weight: bold;
+
+        }
+
+        .main-btn:hover {
+
+            background: #0d6241;
+
+        }
+
+        /* SERVICES */
+
+        .services {
+
+            background: white;
+
+        }
+
+        .cards {
+
+            display: grid;
+
+            grid-template-columns: repeat(2, 1fr);
+
+            gap: 30px;
+
+            max-width: 1000px;
+
+            margin: auto;
+
+        }
+
+        .card {
+
+            background: #f5fbf7;
+
+            padding: 40px 25px;
+
+            border-radius: 25px;
+
+            text-align: center;
+
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+
+            transition: 0.3s;
+
+        }
+
+        .card:hover {
+
+            transform: translateY(-5px);
+
+        }
+
+        .card .icon {
+
+            font-size: 75px;
+
+            margin-bottom: 20px;
+
+        }
+
+        .card h3 {
+
+            color: #16865b;
+
+            font-size: 26px;
+
+            margin-bottom: 15px;
+
+        }
+
+        .card p {
+
+            color: #444;
+
+            margin-bottom: 20px;
+
+        }
+
+        /* BUTTONS */
+
+        .btn {
+
+            background: #16865b;
+
+            color: white;
+
+            border: none;
+
+            padding: 13px 30px;
+
+            border-radius: 30px;
+
+            font-size: 15px;
+
+            font-weight: bold;
+
+            transition: 0.3s;
+
+        }
+
+        .btn:hover {
+
+            background: #0d6241;
+
+            transform: scale(1.04);
+
+        }
+
+        /* HEALTH TIPS */
+
+        .tips {
+
+            background: #eaf6ef;
+
+        }
+
+        .tips-container {
+
+            max-width: 850px;
+
+            margin: auto;
+
+        }
+
+        .tip {
+
+            background: white;
+
+            padding: 25px;
+
+            margin-bottom: 20px;
+
+            border-radius: 15px;
+
+            border-left: 5px solid #16865b;
+
+        }
+
+        .tip h3 {
+
+            color: #116b49;
+
+            margin-bottom: 10px;
+
+        }
+
+        .tip p {
+
+            color: #555;
+
+        }
+
+        /* ARTICLES */
+
+        .articles {
+
+            background: white;
+
+        }
+
+        .article-container {
+
+            display: grid;
+
+            grid-template-columns: repeat(3, 1fr);
+
+            gap: 25px;
+
+        }
+
+        .article {
+
+            background: #f5fbf7;
+
+            padding: 30px 20px;
+
+            border-radius: 20px;
+
+            text-align: center;
+
+            box-shadow: 0 5px 15px rgba(0,0,0,0.06);
+
+        }
+
+        .article .icon {
+
+            font-size: 55px;
+
+            margin-bottom: 15px;
+
+        }
+
+        .article h3 {
+
+            color: #16865b;
+
+            margin-bottom: 12px;
+
+        }
+
+        .article p {
+
+            color: #555;
+
+            margin-bottom: 20px;
+
+        }
+
+        /* SUBSCRIBE */
+
+        .subscribe {
+
+            background: #e2f5e9;
+
+            text-align: center;
+
+        }
+
+        .subscribe p {
+
+            margin-bottom: 25px;
+
+        }
+
+        .subscribe-form {
+
+            display: flex;
+
+            justify-content: center;
+
+            gap: 10px;
+
+            flex-wrap: wrap;
+
+        }
+
+        .subscribe-form input {
+
+            width: 280px;
+
+            padding: 14px;
+
+            border: 1px solid #ccc;
+
+            border-radius: 30px;
+
+            outline: none;
+
+        }
+
+        /* ABOUT */
+
+        .about {
+
+            background: white;
+
+            text-align: center;
+
+        }
+
+        .about-content {
+
+            max-width: 750px;
+
+            margin: auto;
+
+            color: #555;
+
+            font-size: 17px;
+
+        }
+
+        /* CONTACT */
+
+        .contact {
+
+            background: #eaf6ef;
+
+            text-align: center;
+
+        }
+
+        .contact p {
+
+            margin: 12px 0;
+}
+
+        /* FOOTER */
+
+        footer {
+
+            background: #116b49;
+
+            color: white;
+
+            text-align: center;
+
+            padding: 25px;
+
+        }
+
+        /* GENERAL POPUP */
+
+        .popup {
+
+            display: none;
+
+            position: fixed;
+
+            z-index: 3000;
+
+            top: 0;
+
+            left: 0;
+
+            width: 100%;
+
+            height: 100%;
+
+            background: rgba(0,0,0,0.65);
+
+            justify-content: center;
+
+            align-items: center;
+
+            padding: 20px;
+
+        }
+
+        .popup-content {
+
+            background: white;
+
+            padding: 35px 25px;
+
+            width: 100%;
+
+            max-width: 420px;
+
+            border-radius: 22px;
+
+            text-align: center;
+
+            box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+
+            animation: popupShow 0.3s ease;
+
+        }
+
+        .popup-icon {
+
+            font-size: 60px;
+
+            margin-bottom: 15px;
+
+        }
+
+        .popup-content h2 {
+
+            color: #16865b;
+
+            font-size: 27px;
+
+            margin-bottom: 15px;
+
+        }
+
+        .popup-content p {
+
+            color: #444;
+
+            margin-bottom: 25px;
+
+        }
+
+        .close-btn {
+
+            background: #16865b;
+
+            color: white;
+
+            border: none;
+
+            padding: 12px 40px;
+
+            border-radius: 30px;
+
+            font-weight: bold;
+
+        }
+
+        .close-btn:hover {
+
+            background: #0d6241;
+
+        }
+
+        /* ANIMATION */
+
+        @keyframes popupShow {
+
+            from {
+
+                transform: scale(0.7);
+
+                opacity: 0;
+
+            }
+
+            to {
+
+                transform: scale(1);
+
+                opacity: 1;
+
+            }
+
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 768px) {
+
+            .menu-toggle {
+
+                display: block;
+
+            }
+
+            nav {
+
+                display: none;
+
+                flex-direction: column;
+
+                position: absolute;
+
+                top: 100%;
+
+                left: 0;
+
+                width: 100%;
+
+                background: #116b49;
+
+                padding: 25px;
+
+                gap: 20px;
+
+            }
+
+            nav.open {
+
+                display: flex;
+
+            }
+
+            .hero h1 {
+
+                font-size: 32px;
+
+            }
+
+            .hero p {
+
+                font-size: 16px;
+
+            }
+
+            .cards {
+
+                grid-template-columns: 1fr;
+
+            }
+
+            .article-container {
+
+                grid-template-columns: 1fr;
+
+            }
+
+            .section-title {
+
+                font-size: 28px;
+
+            }
+
+            section {
+
+                padding: 55px 6%;
+
+            }
+
+        }
+
+        @media (max-width: 480px) {
+
+            .login-container {
+
+                padding: 35px 22px;
+
+            }
+
+            .login-container h1 {
+
+                font-size: 28px;
+
+            }
+
+            .login-logo {
+
+                font-size: 30px;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- LOGIN PAGE: FIRST PAGE -->
+  <div id="loginPage">
+
+        <div class="login-container">
+
+            <div class="login-logo">
+
+                <span>♥</span> HealthPlus
+
+            </div>
+
+            <h1>Welcome Back!</h1>
+
+            <p class="login-subtitle">
+
+                Login to your HealthPlus account
+
+            </p>
+
+            <form id="loginForm">
+
+                <div class="input-group">
+
+                    <label for="loginEmail">
+
+                        Email Address
+
+                    </label>
+
+                    <input
+
+                        type="email"
+
+                        id="loginEmail"
+
+                        placeholder="Enter your email"
+
+                        required>
+
+                </div>
+
+                <div class="input-group">
+
+                    <label for="loginPassword">
+
+                        Password
+
+                    </label>
+
+                    <input
+
+                        type="password"
+
+                        id="loginPassword"
+
+                        placeholder="Enter your password"
+
+                        minlength="6"
+
+                        required>
+
+                </div>
+
+                <div class="password-options">
+
+                    <label>
+
+                        <input
+
+                            type="checkbox"
+
+                            id="showPassword">
+
+                        Show Password
+
+                    </label>
+
+                    <a href="#" id="forgotPassword">
+
+                        Forgot Password?
+
+                    </a>
+
+                </div>
+
+                <button type="submit" class="login-btn">
+
+                    Log In
+
+                </button>
+
+            </form>
+
+            <div class="signup">
+
+                Don't have an account?
+
+                <a href="#" id="signupLink">
+
+                    Sign Up
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- MAIN WEBSITE: HIDDEN UNTIL LOGIN -->
+
+    <div id="siteContent">
+
+        <!-- HEADER -->
+
+        <header>
+
+            <div class="logo">
+
+                HealthPlus<span>.</span>
+
+            </div>
+
+            <button class="menu-toggle"
+
+                    id="menuToggle"
+
+                    aria-label="Open navigation menu"
+
+                    aria-expanded="false">
+
+                ☰
+
+            </button>
+
+            <nav id="navLinks">
+
+                <a href="#home">Home</a>
+
+                <a href="#services">Services</a>
+
+                <a href="#tips">Health Tips</a>
+
+                <a href="#articles">Articles</a>
+
+                <a href="#about">About</a>
+
+                <a href="#contact">Contact</a>
+
+                <button class="logout-btn" onclick="logout()">
+
+                    Log Out
+
+                </button>
+
+            </nav>
+
+        </header>
+
+        <!-- HOME SECTION -->
+
+        <section class="hero" id="home">
+
+            <div class="hero-content">
+
+                <div class="hero-emoji">
+
+                    ❤️ 🏃‍♀️
+
+                </div>
+
+                <h1>Your Health, Our Priority</h1>
+
+                <p>
+
+                    Welcome to HealthPlus! Your guide to a healthier,
+
+                    happier, and more active lifestyle.
+
+                    Take care of your body and mind every day.
+
+                </p>
+
+                <a href="#services" class="main-btn">
+
+                    Explore Health Tips →
+
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- SERVICES SECTION -->
+
+        <section class="services" id="services">
+
+            <h2 class="section-title">
+
+                Our Health Services
+
+            </h2>
+
+            <p class="section-description">
+
+                Explore different ways to improve your health
+
+                and develop a healthy lifestyle.
+
+            </p>
+
+            <div class="cards">
+
+                <div class="card">
+
+                    <div class="icon">🍎</div>
+
+                    <h3>Nutrition</h3>
+
+                    <p>
+
+                        Learn about healthy foods
+
+                        and balanced meals.
+
+                    </p>
+
+                    <button class="btn"
+
+                        onclick="learnMore('nutrition')">
+
+                        Learn More
+
+                    </button>
+
+                </div>
+
+                <div class="card">
+
+                    <div class="icon">🏋️</div>
+
+                    <h3>Fitness</h3>
+
+                    <p>
+
+                        Discover exercises and
+
+                        daily workout ideas.
+
+                    </p>
+
+                    <button class="btn"
+
+                        onclick="learnMore('fitness')">
+
+                        Learn More
+
+                    </button>
+
+                </div>
+
+                <div class="card">
+
+                    <div class="icon">🧘</div>
+
+                    <h3>Wellness</h3>
+
+                    <p>
+
+                        Learn how to maintain a healthy mind and body.
+
+                    </p>
+
+                    <button class="btn"
+
+                        onclick="learnMore('wellness')">
+
+                        Learn More
+
+                    </button>
+
+                </div>
+
+                <div class="card">
+
+                    <div class="icon">❤️</div>
+
+                    <h3>Health Tips</h3>
+
+                    <p>
+
+                        Get simple tips for a
+
+                        healthier lifestyle.
+
+                    </p>
+
+                    <button class="btn"
+
+                        onclick="learnMore('tips')">
+
+                        Learn More
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- DAILY HEALTH TIPS -->
+
+        <section class="tips" id="tips">
+
+            <h2 class="section-title">
+
+                Daily Health Tips
+
+            </h2>
+
+            <p class="section-description">
+
+                Small healthy habits can make a big difference
+
+                in your everyday life.
+
+            </p>
+
+            <div class="tips-container">
+
+                <div class="tip">
+
+                    <h3>💧 Drink More Water</h3>
+
+                    <p>
+
+                        Drink enough water throughout the day
+
+                        to keep your body hydrated.
+
+                    </p>
+
+                </div>
+
+                <div class="tip">
+
+                    <h3>🥗 Eat Healthy Foods</h3>
+
+                    <p>
+
+                        Include fruits, vegetables,
+
+                        and nutritious foods in your meals.
+
+                    </p>
+
+                </div>
+
+                <div class="tip">
+
+                    <h3>🏃 Exercise Regularly</h3>
+
+                    <p>
+
+                        Stay active by walking,
+
+                        stretching, or exercising.
+
+                    </p>
+
+                </div>
+
+                <div class="tip">
+
+                    <h3>😴 Get Enough Sleep</h3>
+
+                    <p>
+
+                        Give your body enough rest
+
+                        to maintain good health.
+
+                    </p>
+
+                </div>
+
+                <div class="tip">
+
+                    <h3>😊 Take Care of Your Mental Health</h3>
+
+                    <p>
+
+                        Relax, spend time with loved ones,
+
+                        and take breaks when needed.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ARTICLES -->
+
+        <section class="articles" id="articles">
+
+            <h2 class="section-title">
+
+                Health Articles
+
+            </h2>
+
+            <p class="section-description">
+
+                Read and discover useful information
+
+                about maintaining a healthy lifestyle.
+
+            </p>
+
+            <div class="article-container">
+
+                <div class="article">
+
+                    <div class="icon">🥗</div>
+
+                    <h3>Healthy Eating</h3>
+
+                    <p>
+
+                        Discover the importance of
+
+                        eating nutritious foods.
+
+                    </p>
+
+                    <button class="btn"
+
+                        onclick="readMore('eating')">
+
+                        Read More
+
+                    </button>
+
+                </div>
+
+                <div class="article">
+
+                    <div class="icon">🏃</div>
+
+                    <h3>Daily Exercise</h3>
+
+                    <p>
+
+                        Learn how physical activities
+
+                        help improve your health.
+
+                    </p>
+
+                    <button class="btn"
+
+                        onclick="readMore('exercise')">
+
+                        Read More
+
+                    </button>
+
+                </div>
+
+                <div class="article">
+
+                    <div class="icon">🧠</div>
+
+                    <h3>Mental Wellness</h3>
+
+                    <p>
+
+                        Understand the importance
+
+                        of caring for your mental health.
+
+                    </p>
+
+                    <button class="btn"
+
+                        onclick="readMore('mental')">
+
+                        Read More
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- SUBSCRIBE -->
+
+        <section class="subscribe">
+
+            <h2 class="section-title">
+
+                Stay Healthy With Us!
+
+            </h2>
+
+            <p>
+
+                Subscribe to receive helpful health tips
+
+                and updates.
+
+            </p>
+
+            <form class="subscribe-form" id="subscribeForm">
+
+                <input
+
+                    type="email"
+
+                    id="subscribeEmail"
+
+                    placeholder="Enter your email address"
+
+                    required>
+
+                <button type="submit" class="btn">
+
+                    Subscribe
+</button>
+
+            </form>
+
+        </section>
+
+        <!-- ABOUT -->
+
+        <section class="about" id="about">
+
+            <h2 class="section-title">
+
+                About HealthPlus
+
+            </h2>
+
+            <div class="about-content">
+
+                <p>
+
+                    HealthPlus is a health and wellness
+
+                    information website designed to help people
+
+                    understand the importance of taking care
+
+                    of their bodies and minds.
+
+                </p>
+
+                <br>
+
+                <p>
+
+                    Our goal is to provide useful information
+
+                    about nutrition, fitness, wellness,
+
+                    and healthy daily habits.
+
+                </p>
+
+                <br>
+
+                <p>
+
+                    We believe that a healthy lifestyle starts
+
+                    with small positive changes every day.
+
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- CONTACT -->
+
+        <section class="contact" id="contact">
+
+            <h2 class="section-title">
+
+                Contact Us
+
+            </h2>
+
+            <p>
+
+                Have questions or suggestions?
+
+                We would love to hear from you!
+
+            </p>
+
+            <p>
+
+                📧 Email: healthplus@example.com
+
+            </p>
+
+            <p>
+
+                ❤️ HealthPlus - Your Health, Our Priority
+
+            </p>
+
+        </section>
+
+        <!-- FOOTER -->
+
+        <footer>
+
+            <p>
+
+                © 2026 HealthPlus. All Rights Reserved.
+
+            </p>
+
+            <p>
+
+                Your Health, Our Priority ❤️
+
+            </p>
+
+        </footer>
+
+    </div>
+
+    <!-- GENERAL POPUP -->
+
+    <div class="popup" id="popup">
+
+        <div class="popup-content">
+
+            <div class="popup-icon" id="popupIcon">
+
+                ❤️
+
+            </div>
+
+            <h2 id="popupTitle">
+
+                HealthPlus
+
+            </h2>
+
+            <p id="popupMessage">
+
+                Welcome to HealthPlus!
+
+            </p>
+
+            <button class="close-btn" onclick="closePopup()">
+
+                Close
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        /* LOGIN FORM */
+
+        document.getElementById("loginForm")
+
+            .addEventListener("submit", function(event) {
+
+                event.preventDefault();
+
+                const email =
+
+                    document.getElementById("loginEmail").value;
+
+                const password =
+
+                    document.getElementById("loginPassword").value;
+
+                if (!email || password.length < 6) {
+
+                    return;
+
+                }
+
+                // Hide login page
+
+                document.getElementById("loginPage")
+
+                    .style.display = "none";
+
+                // Show homepage
+
+                document.getElementById("siteContent")
+
+                    .style.display = "block";
+
+                // Reset login form
+
+                this.reset();
+
+                document.getElementById("loginPassword").type =
+
+                    "password";
+
+                document.getElementById("showPassword").checked =
+
+                    false;
+
+                // Show welcome message
+
+                showPopup(
+
+                    "💚",
+
+                    "Welcome to HealthPlus!",
+
+                    "You have successfully submitted the login form. Enjoy exploring HealthPlus!"
+
+                );
+
+                window.scrollTo(0, 0);
+
+            });
+
+        /* SHOW PASSWORD */
+
+        document.getElementById("showPassword")
+
+            .addEventListener("change", function() {
+
+                const password =
+
+                    document.getElementById("loginPassword");
+
+                password.type =
+
+                    this.checked ? "text" : "password";
+
+            });
+
+        /* FORGOT PASSWORD */
+
+        document.getElementById("forgotPassword")
+
+            .addEventListener("click", function(event) {
+
+                event.preventDefault();
+
+                showPopup(
+
+                    "🔑",
+
+                    "Forgot Password?",
+
+                    "Please contact the HealthPlus administrator for help with resetting your password."
+
+                );
+
+            });
+
+        /* SIGN UP */
+      document.getElementById("signupLink")
+
+            .addEventListener("click", function(event) {
+
+                event.preventDefault();
+
+                showPopup(
+
+                    "💚",
+
+                    "Create an Account",
+
+                    "Welcome to HealthPlus! The registration feature is coming soon."
+
+                );
+
+            });
+
+        /* LOGOUT */
+
+        function logout() {
+
+            const confirmLogout = confirm(
+
+                "Are you sure you want to log out?"
+
+            );
+
+            if (confirmLogout) {
+
+                // Hide homepage
+
+                document.getElementById("siteContent")
+
+                    .style.display = "none";
+
+                // Show login page
+
+                document.getElementById("loginPage")
+
+                    .style.display = "flex";
+
+                // Reset navigation
+
+                document.getElementById("navLinks")
+
+                    .classList.remove("open");
+
+                document.getElementById("menuToggle")
+
+                    .textContent = "☰";
+
+                document.getElementById("menuToggle")
+
+                    .setAttribute("aria-expanded", "false");
+
+                // Return to top
+
+                window.scrollTo(0, 0);
+
+            }
+
+        }
+
+        /* MOBILE NAVIGATION */
+
+        const menuToggle =
+
+            document.getElementById("menuToggle");
+
+        const navLinks =
+
+            document.getElementById("navLinks");
+
+        menuToggle.addEventListener("click", function() {
+
+            navLinks.classList.toggle("open");
+
+            const isOpen =
+
+                navLinks.classList.contains("open");
+
+            menuToggle.setAttribute(
+
+                "aria-expanded",
+
+                isOpen
+
+            );
+
+            menuToggle.setAttribute(
+
+                "aria-label",
+
+                isOpen
+
+                    ? "Close navigation menu"
+
+                    : "Open navigation menu"
+
+            );
+
+            menuToggle.textContent =
+
+                isOpen ? "✕" : "☰";
+
+        });
+
+        /* CLOSE MOBILE MENU */
+
+        document.querySelectorAll("#navLinks a")
+
+            .forEach(function(link) {
+
+                link.addEventListener("click", function() {
+
+                    navLinks.classList.remove("open");
+
+                    menuToggle.setAttribute(
+
+                        "aria-expanded",
+
+                        "false"
+
+                    );
+
+                    menuToggle.textContent = "☰";
+
+                });
+
+            });
+
+        /* GENERAL POPUP FUNCTION */
+
+        function showPopup(icon, title, message) {
+
+            document.getElementById("popupIcon")
+
+                .textContent = icon;
+
+            document.getElementById("popupTitle")
+
+                .textContent = title;
+
+            document.getElementById("popupMessage")
+
+                .textContent = message;
+
+            document.getElementById("popup")
+
+                .style.display = "flex";
+
+        }
+
+        /* CLOSE POPUP */
+
+        function closePopup() {
+
+            document.getElementById("popup")
+
+                .style.display = "none";
+
+        }
+
+        /* LEARN MORE */
+
+        function learnMore(topic) {
+
+            const information = {
+
+                nutrition: {
+
+                    icon: "🍎",
+
+                    title: "Nutrition",
+
+                    message:
+
+                    "Nutrition is the process of getting the nutrients your body needs from food. It helps your body grow, stay strong, and maintain good health. Eating fruits, vegetables, and balanced meals is important."
+
+                },
+
+                fitness: {
+
+                    icon: "🏋️",
+
+                    title: "Fitness",
+
+                    message:
+
+                    "Fitness helps keep your body strong and active. Walking, running, dancing, and exercising regularly can improve your physical health, build strength, and increase your energy."
+
+                },
+
+                wellness: {
+
+                    icon: "🧘",
+
+                    title: "Wellness",
+
+                    message:
+
+                    "Wellness means taking care of your physical, mental, and emotional health. Get enough sleep, relax, manage stress, and maintain positive habits for a healthier life."
+
+                },
+
+                tips: {
+
+                    icon: "❤️",
+
+                    title: "Health Tips",
+
+                    message:
+
+                    "Stay healthy by drinking enough water, eating nutritious foods, exercising regularly, getting enough sleep, and taking care of your mental health. Small healthy habits make a big difference."
+
+                }
+
+            };
+
+            const selected = information[topic];
+
+            if (selected) {
+
+                showPopup(
+
+                    selected.icon,
+
+                    selected.title,
+
+                    selected.message
+
+                );
+
+            }
+
+        }
+
+        /* READ MORE */
+
+        function readMore(topic) {
+
+            const articles = {
+
+                eating: {
+
+                    icon: "🥗",
+
+                    title: "Healthy Eating",
+
+                    message:
+
+                    "Healthy eating means choosing nutritious foods that provide your body with vitamins, minerals, and energy. Include fruits, vegetables, whole grains, and balanced meals in your daily diet."
+
+                },
+
+                exercise: {
+
+                    icon: "🏃",
+
+                    title: "Daily Exercise",
+
+                    message:
+
+                    "Regular exercise helps strengthen your muscles, improve your heart health, and increase your energy. Walking, jogging, dancing, and cycling are examples of physical activities."
+
+                },
+
+                mental: {
+
+                    icon: "🧠",
+
+                    title: "Mental Wellness",
+
+                    message:
+
+                    "Mental wellness means taking care of your thoughts, feelings, and emotions. Take time to relax, get enough sleep, talk to people you trust, and practice activities that make you happy."
+
+                }
+
+            };
+
+            const selected = articles[topic];
+
+            if (selected) {
+
+                showPopup(
+
+                    selected.icon,
+
+                    selected.title,
+
+                    selected.message
+
+                );
+
+            }
+
+        }
+
+        /* SUBSCRIBE */
+
+        document.getElementById("subscribeForm")
+
+            .addEventListener("submit", function(event) {
+
+                event.preventDefault();
+
+                const email =
+
+                    document.getElementById("subscribeEmail").value;
+
+                showPopup(
+
+                    "💚",
+
+                    "Thank You!",
+
+                    "Thank you for subscribing to HealthPlus! Your email is: " + email
+
+                );
+
+                this.reset();
+
+            });
+
+        /* CLOSE POPUP WHEN CLICKING OUTSIDE */
+
+        document.getElementById("popup")
+
+            .addEventListener("click", function(event) {
+
+                if (event.target === this) {
+
+                    closePopup();
+
+                }
+
+            });
+
+    </script>
+
+</body>
+
+</html>
+
+
+                 
